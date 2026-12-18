@@ -5,9 +5,9 @@
 | | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
 |---|---|---|---|
 | Étudiant A | | ETU | |
-| Étudiant B | | ETU | |
+| Étudiant B | Rasoanaivo Radonirina Parfait | ETU5081 | parfaitsoanaivo |
 
-Adresse du dépôt public : 
+Adresse du dépôt public : https://github.com/Jom07-art/cantine-s3-RANDRIANARIVO-RASOANAIVO
 
 ---
 

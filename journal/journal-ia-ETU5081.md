@@ -1,9 +1,9 @@
-# Journal IA : ETU1057
+# Journal IA : ETU5081
 
 > **Exemple fictif.**
 
-- **Nom et prénom** : Andrianaivo Miora
-- **Numéro d'étudiant** : ETU1057
+- **Nom et prénom** : Rasoanaivo Radonirina Parfait
+- **Numéro d'étudiant** : ETU5081
 
 ## Usages de l'IA
 
