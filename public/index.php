@@ -53,4 +53,6 @@ Flight::register('db', PDO::class, ['sqlite:' . $dbPath], function (PDO $pdo) {
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
 });
+
+Flight::set('flight.debug', true); // Affiche les erreurs de Flight (utile pour le développement).
 Flight::start();

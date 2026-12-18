@@ -57,7 +57,6 @@ class Formulaire
         ];
     }
 
-    public static function verif_nom($nom)
     static function verif_nom($nom)
     {
         if (!is_string($nom)) {
@@ -72,7 +71,6 @@ class Formulaire
         return $longueur >= 1 && $longueur <= 40;
     }
 
-    public static function verif_couvert($nbCouvert)
     static function verif_couvert($nbCouvert)
     {
         if (is_numeric($nbCouvert) && $nbCouvert >= 1 && $nbCouvert <= 50 && is_int(0 + $nbCouvert)) {
@@ -81,8 +79,7 @@ class Formulaire
         return false;
     }
 
-    public static function verif_disponibilite(string $dateDebut, string $dateFin, int $nbCouvert): bool
-    static function verif_disponibilite(PDO $pdo, string $dateDebut, string $dateFin, int $nbCouvert): bool
+    public static function verif_disponibilite(PDO $pdo, string $dateDebut, string $dateFin, int $nbCouvert): bool
     {
         $debut = DateTime::createFromFormat('!Y-m-d', $dateDebut);
         $fin   = DateTime::createFromFormat('!Y-m-d', $dateFin);
@@ -92,6 +89,7 @@ class Formulaire
         }
 
         $sql = "
+            
         SELECT COALESCE(SUM(couverts), 0) AS total
         FROM reservations
         WHERE statut = 'confirmee'
@@ -116,7 +114,7 @@ class Formulaire
         return true;
     }
 
-    public static function verif_menu($menu)
+    static function verif_menu(PDO $pdo, $menu)
     {
         $sql = "SELECT COUNT(*) FROM menus WHERE code = ?";
         $st = $pdo->prepare($sql);
@@ -125,7 +123,6 @@ class Formulaire
         return $count > 0;
     }
 
-    public static function verif_date($dateDebut, $dateFin, $dateJour)
     static function verif_date($dateDebut, $dateFin, $dateJour)
     {
         $debut = DateTime::createFromFormat('!Y-m-d', $dateDebut);
