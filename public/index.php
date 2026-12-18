@@ -5,9 +5,14 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use App\Database;
-use models\formulaire;
+use App\models\Formulaire;
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
+
+Flight::map('error', function (Throwable $e) {
+    echo '<pre style="color:red">' . htmlspecialchars($e->getMessage())
+        . "\n\nFichier : " . $e->getFile() . ' ligne ' . $e->getLine() . '</pre>';
+});
 
 // Page d'accueil : formulaire de réservation et liste des réservations.
 Flight::route('GET /', function () {
@@ -22,10 +27,19 @@ Flight::route('GET /', function () {
         'dateJour' => '2026-03-02',
     ]);
 });
-
-Flight::route('POST /reserver', function () {
+function formulaireValide($donnees){}
+Flight::route('POST /reserver',function(){
+    $pdo = Database::connexion();
     $donnees = Flight::request()->data->getData();
-    $validite = Formulaire::formulaireValide($donnees);
+    $resultat = Formulaire::inserer($pdo, $donnees);
+    Flight::render('accueil', [
+        'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
+        'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
+        'message' => $resultat['message'],
+        'type' => $resultat['status'],
+        'saisie' => $resultat['status'] === 'erreur' ? $donnees : [],
+        'dateJour' => $donnees['date_jour'] ?? '2026-03-02',
+    ]);
 });
 
 // Vos routes sont à ajouter ici, avant Flight::start() (voir ENONCE.md).

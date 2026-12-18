@@ -2,19 +2,21 @@
 
 > **Exemple fictif.** Chaque usage est déclaré, vérifié, et la décision est justifiée.
 
-- **Nom et prénom** : Rakotoarisoa Tahina
-- **Numéro d'étudiant** : ETU1042
+- **Nom et prénom** : RANDRIANARIVO Johary
+- **Numéro d'étudiant** : ETU4823
 
 ## Usages de l'IA
 
 | N° | Date | Outil | Demande (résumé) | Réponse : gardée, modifiée ou rejetée (pourquoi) | Vérification faite | Hash du commit |
 |---|---|---|---|---|---|---|
-| 1 | 2026-12-21 14:10 | Claude | Comment lire les champs d'un formulaire POST avec Flight 3 ? | **Gardée.** Même méthode que l'aide-mémoire de `NOTES.md` (`Flight::request()->data->getData()`). | Essai dans le navigateur avec N1-09 : la réservation apparaît dans la liste | 9c41f2d |
-| 2 | 2026-12-21 14:28 | ChatGPT | Écris une fonction PHP qui vérifie qu'une date AAAA-MM-JJ est valide | **Modifiée.** La fonction proposée utilisait seulement `createFromFormat` et acceptait `2026-02-30` (devenu le 2 mars). J'ai ajouté la comparaison entre la date reformatée et le texte saisi. | N1-11 : refusé avec R2 après modification. Les cas N1-10, N1-12, N1-14 restent corrects. | d1e84c6 |
-| 3 | 2026-12-21 15:12 | Claude | Comment écrire un remboursement par paliers en PHP ? | **Rejetée en partie.** La réponse proposait `DELETE FROM reservations`. L'énoncé demande de changer le statut et de garder la ligne. J'ai gardé seulement la structure `if / elseif` avec les bornes 7 et 3. | N2-10 à N2-16 : les paliers 100 %, 50 % et 0 % sont corrects ; la ligne reste dans la table (vérifié dans la liste de la page) | 6d9e0b2 |
-| 4 | 2026-12-21 15:40 | Claude | Comment obtenir l'écart en jours entre deux dates, avec un signe ? | **Gardée après un test.** `diff()->format('%r%a')` donne un nombre négatif quand la seconde date est avant la première. Je l'ai vérifié avant de l'utiliser pour le refus. | N2-17 : refusé avec R8 (écart négatif) | 0f2b6c8 |
+| 1 | [DATE] | Claude | Insertion SQLite dans un modèle | **Gardée.** Requête préparée avec `prepare` et `execute`. | Réservation visible dans la liste | [HASH] |
+| 2 | [DATE] | Claude | Erreur 500 après `composer start` | **Gardée.** Cause : `;` oublié et mots seuls dans `index.php`, lignes retirées. | Page d'accueil en 200 | [HASH] |
+| 3 | [DATE] | Claude | Validation et insertion complètes du formulaire | **Mise de côté.** Va plus loin que T1 (R1 à R4 d'un coup). | Cas testés par Claude de son côté ; les miens viendront en T4 | [HASH] |
+| 4 | [DATE] | Claude | T1 : route `POST /reserver` et modèle `Formulaire` | **Modifiée.** Fichier placé dans `models/` avec le namespace `App\models`, au lieu de `src/`. | Test « Rakoto » : message de succès | [HASH] |
+| 5 | [DATE] | Claude | Erreurs `$pdo` non assigné et 500 sur `POST /reserver` | **Gardée.** `$pdo` créé dans chaque route ; mapping `App\models\` dans `composer.json` puis `composer dump-autoload`. | `POST /reserver` ne donne plus 500 | [HASH] |
+| 6 | [DATE] | Claude | T3 : R3 et R4 dans `Formulaire` | **Gardée.** Fonctions `verifierDelai` et `verifierDisponibilite`, appelées dans `inserer`. | N1-15 à N1-24 | [HASH] |
 
 ## Bilan personnel
 
-- Une réponse de l'IA que j'ai trouvée fausse ou incomplète, et comment je l'ai vu : la validation de date (n° 2). Le cas limite N1-11 a montré qu'elle acceptait une date inexistante. Sans ce jeu d'essai, je ne l'aurais pas vu.
-- Une partie de mon code que je sais expliquer sans l'aide de l'IA : les paliers de R8. Pour 3 jours, le remboursement est de 50 % ; pour 2 jours, de 0 %. La borne est `>= 3`.
+- Une réponse de l'IA incomplète : la première réponse sur le 500 supposait un dossier `src/models/`, alors que mon dossier `models/` est à la racine. Le 500 est resté, et mon vrai code a montré la cause (autoload).
+- Une partie que je sais expliquer sans l'IA : la requête préparée de `inserer` (`:client`, `:menu`… puis `lastInsertId()`) et pourquoi `$pdo` est créé dans chaque route.
