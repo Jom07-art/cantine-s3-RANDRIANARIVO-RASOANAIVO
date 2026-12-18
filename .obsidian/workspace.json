@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "AIDE-GIT.md",
+                "file": "ENONCE.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "AIDE-GIT"
+              "title": "ENONCE"
             }
           }
         ]
@@ -99,7 +99,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "AIDE-GIT.md",
+                "file": "ENONCE.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -118,7 +118,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "AIDE-GIT.md",
+                "file": "ENONCE.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -161,7 +161,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "AIDE-GIT.md",
+                "file": "ENONCE.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -190,7 +190,11 @@
   },
   "active": "8b46f7a52082b221",
   "lastOpenFiles": [
+    "journal-ETU4823.md",
     "ENONCE.md",
+    "data/cantine.db-journal",
+    "data/cantine.db",
+    "data",
     "AIDE-GIT.md",
     "vendor/autoload.php",
     "vendor/composer/494ff106/flightphp-core-b9d3bdc/flight/util",
@@ -199,15 +203,11 @@
     "vendor/composer/494ff106/flightphp-core-b9d3bdc/flight/database",
     "vendor/composer/494ff106/flightphp-core-b9d3bdc/flight/core",
     "vendor/composer/494ff106/flightphp-core-b9d3bdc/flight/commands",
-    "vendor/composer/494ff106/flightphp-core-b9d3bdc/flight/autoload.php",
-    "vendor/composer/494ff106/flightphp-core-b9d3bdc/flight/Flight.php",
-    "vendor/composer/494ff106/flightphp-core-b9d3bdc/flight/Engine.php",
     "vendor/composer/494ff106/flightphp-core-b9d3bdc/SECURITY.md",
     "vendor/composer/494ff106/flightphp-core-b9d3bdc/README.md",
     "vendor/composer/494ff106/flightphp-core-b9d3bdc/AGENTS.md",
     "journal-ia-ETU4823.md",
     "journal-ia-ETU1.md",
-    "journal-ETU4823.md",
     "journal-ia-ETU1057.md",
     "journal-ia-ETU1042.md",
     "journal-ETU1057.md",

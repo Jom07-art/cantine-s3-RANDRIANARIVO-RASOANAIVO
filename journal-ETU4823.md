@@ -1,19 +1,19 @@
-# Journal de travail : ETU1042
+# Journal de travail : ETU4823
 
 > **Exemple fictif**, rempli pour montrer le niveau attendu. Les noms, les numéros et les hash sont inventés.
 
-- **Nom et prénom** : Rakotoarisoa Tahina
-- **Numéro d'étudiant** : ETU1042
+- **Nom et prénom** : RANDRIANARIVO Johary
+- **Numéro d'étudiant** : ETU4823
 - **Rôle dans le binôme** : A
-- **Dépôt** : https://github.com/tahina-r/cantine-s3-rakotoarisoa-andrianaivo
-- **Binôme** : Andrianaivo Miora (ETU1057)
+- **Dépôt** : https://github.com/Jom07-art/cantine-s3-RANDRIANARIVO-RASOANAIVO
+- **Binôme** : RASOANAIVO Parfait (ETU5081)
 
 ## Journal des tâches
 
 | Date | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
 |---|---|---|---|---|
-| 2026-12-21 13:35 | Dépôt public créé, premier commit « Projet de départ » | 3e7a1b0 | Page d'accueil affichée | Miora a cloné le dépôt et lancé la page : elle voit la même liste de 10 réservations |
-| 2026-12-21 14:05 | T1 : route `POST /reserver`, enregistrement avec montant 0, message de succès ou d'erreur | 9c41f2d | N1-09, N1-17 (la réservation acceptée apparaît dans la liste) | Relu par Miora : elle a vu que j'avais mis `date('Y-m-d')` pour la date du jour. Remplacé par le champ `date_jour` du formulaire. |
+| 2026-12-18 14:00 | Dépôt public créé, premier commit « Projet de départ » | 49d572c | 1er push vers github | Parfait a cloné le dépôt et lancé la page : elle voit la même liste de 10 réservations |
+| 2026-12-18 14:05 | Mise en route effectue | 9c41f2d | page d accueil | Relu par Parfait |
 | 2026-12-21 14:20 | T2 : R1 (nom, couverts, menu) et R2 (dates, durée) | b82d7e5 | N1-01 à N1-08, N1-10, N1-12, N1-13, N1-14 | Relu par Miora, qui a testé N1-11 : `2026-02-30` était accepté. À corriger. |
 | 2026-12-21 14:38 | T2 (correction) : date inexistante refusée | d1e84c6 | N1-11 | Miora a refait N1-11 et N1-10 : refusés avec R2 |
 | 2026-12-21 14:42 | T4 : jeux d'essai du niveau 1 sur le code de Miora (R3 et R4) | 5a0c9e7 | N1-15 à N1-24 : tout réussi sauf N1-22 (refusé à tort) | J'ai expliqué le problème à Miora : les réservations annulées étaient comptées. Elle a corrigé en 71d3e8a (voir son journal). |
