@@ -37,7 +37,7 @@ Flight::route('POST /reserver',function(){
         'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
         'message' => $resultat['message'],
         'type' => $resultat['status'],
-        'saisie' => [],
+        'saisie' => $resultat['status'] === 'erreur' ? $donnees : [],
         'dateJour' => $donnees['date_jour'] ?? '2026-03-02',
     ]);
 });

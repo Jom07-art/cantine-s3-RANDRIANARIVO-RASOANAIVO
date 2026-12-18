@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "journal/journal-ETU4823.md",
+                "file": "ENONCE.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "journal-ETU4823"
+              "title": "ENONCE"
             }
           },
           {
@@ -113,7 +113,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "journal/journal-ETU4823.md",
+                "file": "ENONCE.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -132,7 +132,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "journal/journal-ETU4823.md",
+                "file": "ENONCE.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -175,7 +175,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "journal/journal-ETU4823.md",
+                "file": "ENONCE.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -204,6 +204,7 @@
   },
   "active": "8b46f7a52082b221",
   "lastOpenFiles": [
+    "journal/journal-ETU4823.md",
     "ENONCE.md",
     "models/Formulaire.php",
     "models/formulaire.php",
@@ -212,7 +213,6 @@
     "modeles/models/formulaire",
     "modeles/models",
     "NOTES.md",
-    "journal/journal-ETU4823.md",
     "journal/journal-ia-ETU4823.md",
     "journal/journal-ia-ETU1057.md",
     "journal/journal-ETU1057.md",
