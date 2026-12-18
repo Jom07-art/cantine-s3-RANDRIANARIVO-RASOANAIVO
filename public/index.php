@@ -8,12 +8,15 @@ use App\Database;
 use App\models\Formulaire;
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
-
 Flight::map('error', function (Throwable $e) {
-    echo '<pre style="color:red">' . htmlspecialchars($e->getMessage())
-        . "\n\nFichier : " . $e->getFile() . ' ligne ' . $e->getLine() . '</pre>';
-});
+    $details = $e->getMessage()
+        . "\n\nFichier : " . $e->getFile() . ' ligne ' . $e->getLine()
+        . "\n\nStack trace :\n" . $e->getTraceAsString();
 
+    echo '<pre style="color:red">'
+        . htmlspecialchars($details, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')
+        . '</pre>';
+});
 // Page d'accueil : formulaire de réservation et liste des réservations.
 Flight::route('GET /', function () {
     $pdo = Database::connexion();
@@ -43,5 +46,5 @@ Flight::route('POST /reserver',function(){
 });
 
 // Vos routes sont à ajouter ici, avant Flight::start() (voir ENONCE.md).
-
+Flight::set('flight.debug', true);
 Flight::start();

@@ -8,9 +8,10 @@ use DateTime;
 
 class Formulaire
 {
+            
+
     public static function inserer(PDO $pdo, array $donnees): array
     {
-        // Lecture des champs du formulaire
         $client = trim($donnees['client'] ?? '');
         $menu = $donnees['menu'] ?? '';
         $couverts = (int) ($donnees['couverts'] ?? 0);
@@ -18,7 +19,7 @@ class Formulaire
         $dateFin = $donnees['date_fin'] ?? '';
         $dateJour = $donnees['date_jour'] ?? '2026-03-02';
 
-        if (!self::formulaireValide($donnees)) {
+        if (!self::formulaireValide($donnees, $pdo)) {
             return [
                 'status' => 'erreur',
                 'message' => "Erreur : le formulaire contient des données invalides.",
@@ -55,7 +56,7 @@ class Formulaire
         ];
     }
 
-    function verif_nom($nom)
+    static function verif_nom($nom)
     {
         if (!is_string($nom)) {
             return false;
@@ -69,7 +70,7 @@ class Formulaire
         return $longueur >= 1 && $longueur <= 40;
     }
 
-    function verif_couvert($nbCouvert)
+    static function verif_couvert($nbCouvert)
     {
         if (is_numeric($nbCouvert) && $nbCouvert >= 1 && $nbCouvert <= 50 && is_int(0 + $nbCouvert)) {
             return true;
@@ -77,10 +78,8 @@ class Formulaire
         return false;
     }
 
-    function verif_disponibilite(string $dateDebut, string $dateFin, int $nbCouvert): bool
+    static function verif_disponibilite(PDO $pdo, string $dateDebut, string $dateFin, int $nbCouvert): bool
     {
-
-
         $debut = DateTime::createFromFormat('!Y-m-d', $dateDebut);
         $fin   = DateTime::createFromFormat('!Y-m-d', $dateFin);
 
@@ -89,13 +88,13 @@ class Formulaire
         }
 
         $sql = "
-        SELECT COALESCE(SUM(nb_couverts), 0) AS total
+        SELECT COALESCE(SUM(couverts), 0) AS total
         FROM reservations
         WHERE statut = 'confirmee'
           AND date_debut <= :jour
           AND date_fin >= :jour
         ";
-        $stmt = Flight::db()->prepare($sql);
+        $stmt = $pdo->prepare($sql);
 
         $jour = clone $debut;
         while ($jour <= $fin) {
@@ -113,16 +112,16 @@ class Formulaire
         return true;
     }
 
-    function verif_menu($menu)
+    static function verif_menu(PDO $pdo, $menu)
     {
         $sql = "SELECT COUNT(*) FROM menus WHERE code = ?";
-        $st = Flight::db()->prepare($sql);
+        $st = $pdo->prepare($sql);
         $st->execute([$menu]);
         $count = $st->fetchColumn();
         return $count > 0;
     }
 
-    function verif_date($dateDebut, $dateFin, $dateJour)
+    static function verif_date($dateDebut, $dateFin, $dateJour)
     {
         $debut = DateTime::createFromFormat('!Y-m-d', $dateDebut);
         $fin = DateTime::createFromFormat('!Y-m-d', $dateFin);
@@ -159,14 +158,19 @@ class Formulaire
 
         return true;
     }
-    public static function formulaireValide($donnees)
+    public static function formulaireValide(array $donnees, PDO $pdo): bool
     {
         $dateJour = $donnees['date_jour'] ?? null;
 
         return self::verif_couvert($donnees['couverts'] ?? null)
             && self::verif_nom($donnees['client'] ?? null)
-            && self::verif_menu($donnees['menu'] ?? null)
+            && self::verif_menu($pdo, $donnees['menu'] ?? null)
             && self::verif_date($donnees['date_debut'] ?? '', $donnees['date_fin'] ?? '', $dateJour)
-            && self::verif_disponibilite($donnees['date_debut'], $donnees['date_fin'], (int) $donnees['couverts']);
+            && self::verif_disponibilite(
+                $pdo,
+                $donnees['date_debut'],
+                $donnees['date_fin'],
+                (int) $donnees['couverts']
+            );
     }
 }
