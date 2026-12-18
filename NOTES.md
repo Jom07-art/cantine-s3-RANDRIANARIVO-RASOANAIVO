@@ -88,9 +88,10 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 1
 
-1. 
-2. 
-3. 
+1. Déjà parce que côté client on peut tout bypasser : inspecteur/DevTools, curl, modifier le HTML ou envoyer un POST direct, et hop, le type="number" ou date ne sert plus à rien. En plus, selon le navigateur ou la locale, les formats/arrondis font parfois n'importe quoi. Du coup on est obligé de re-vérifier côté serveur (même si bon, des fois on a un peu la flemme de tout refaire).
+2. Dans mon code, je le mettrais surtout dans la requête SQL de calcul de dispo / Formulaire.php (genre filtrer sur statut = 'confirmee' ou statut != 'annulee', vu le CHECK dans reservations), et éventuellement un petit garde-fou avant l'insertion.
+Si on l'oublie, Mme Hanta verrait une dispo fausse : des couverts qui paraissent encore pris alors que les gens ont annulé, donc des refus de réservation alors qu'il reste de la place (ou des chiffres qui collent pas avec la réalité).
+3. Un ordre fixe évite de planter ou d'afficher un message bizarre, genre tester date_fin < date_debut alors que les dates sont vides ou mal écrites, ou faire un calcul avec un truc pas numérique.
 
 ### Niveau 2
 

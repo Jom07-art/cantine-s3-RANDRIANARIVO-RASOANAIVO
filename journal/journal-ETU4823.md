@@ -16,7 +16,8 @@
 | 2026-12-18 14:15 | Mise en route effectuée | 8da70ff | Page d'accueil affichée | Relu par Parfait |
 | 2026-12-18 14:41 | T1 (début) : route `POST /reserver` | | Aucun (montant = 0, sans contrôle) | Parfait : relecture de la route |
 | 2026-12-18 15:33 | T1 (fin) : modèle `Formulaire::inserer`, message de résultat | 9b024e7 | Test à la main : « Rakoto », classique, 20 couverts, 2026-04-10 | Parfait : relecture du modèle |
-| 2026-12-18 15:45 | T3 : R3 (délai) et R4 (disponibilité) dans `Formulaire` | [HASH] | N1-15 à N1-24 | Parfait : relecture de `verifierDelai` et `verifierDisponibilite` |
+| 2026-12-18 15:45 | T3 : R3 (délai) et R4 (disponibilité) dans `Formulaire` | c92c4e6 | N1-15 à N1-24 | Parfait : relecture de `verifierDelai` et `verifierDisponibilite` |
+| 2026-12-18 16:46 | Débogage 500 : `Flight` namespace, `db` dans `public/index.php`, `nb_couverts` -> `couverts` + réponses questions | [HASH] | Vérification `localhost:8000`, `sqlite3 data/cantine.db ".schema"` | À relire par Parfait |
 
 ## Difficultés rencontrées
 
