@@ -27,15 +27,16 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "NOTES.md",
+                "file": "ENONCE.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "NOTES"
+              "title": "ENONCE"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -202,26 +203,28 @@
       "bases:Créer une nouvelle base": false
     }
   },
-  "active": "8b46f7a52082b221",
+  "active": "118e3a287c265ff3",
   "lastOpenFiles": [
-    "journal/journal-ETU4823.md",
+    "AIDE-GIT.md",
+    "NOTES.md",
     "ENONCE.md",
+    "data/cantine.db-journal",
+    " -rn models src public views schema.sql",
+    "journal/journal-ia-ETU5081.md",
+    "journal/journal-ETU5081.md",
+    "journal/journal-ETU4823.md",
     "models/Formulaire.php",
     "models/formulaire.php",
     "models",
     "modeles/models/formulaire.php",
     "modeles/models/formulaire",
     "modeles/models",
-    "NOTES.md",
     "journal/journal-ia-ETU4823.md",
     "journal/journal-ia-ETU1057.md",
     "journal/journal-ETU1057.md",
     "journal-ETU4823.md",
-    "data/cantine.db-journal",
     "data/cantine.db",
     "data",
-    "AIDE-GIT.md",
-    "vendor/autoload.php",
     "vendor/composer/494ff106/flightphp-core-b9d3bdc/SECURITY.md",
     "vendor/composer/494ff106/flightphp-core-b9d3bdc/README.md",
     "vendor/composer/494ff106/flightphp-core-b9d3bdc/AGENTS.md",

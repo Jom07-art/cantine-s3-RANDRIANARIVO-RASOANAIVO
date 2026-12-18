@@ -5,6 +5,7 @@ namespace App\models;
 use PDO;
 use PDOException;
 use DateTime;
+use Flight;
 
 class Formulaire
 {
@@ -55,7 +56,7 @@ class Formulaire
         ];
     }
 
-    function verif_nom($nom)
+    public static function verif_nom($nom)
     {
         if (!is_string($nom)) {
             return false;
@@ -69,7 +70,7 @@ class Formulaire
         return $longueur >= 1 && $longueur <= 40;
     }
 
-    function verif_couvert($nbCouvert)
+    public static function verif_couvert($nbCouvert)
     {
         if (is_numeric($nbCouvert) && $nbCouvert >= 1 && $nbCouvert <= 50 && is_int(0 + $nbCouvert)) {
             return true;
@@ -77,7 +78,7 @@ class Formulaire
         return false;
     }
 
-    function verif_disponibilite(string $dateDebut, string $dateFin, int $nbCouvert): bool
+    public static function verif_disponibilite(string $dateDebut, string $dateFin, int $nbCouvert): bool
     {
 
 
@@ -89,7 +90,7 @@ class Formulaire
         }
 
         $sql = "
-        SELECT COALESCE(SUM(nb_couverts), 0) AS total
+        SELECT COALESCE(SUM(couverts), 0) AS total
         FROM reservations
         WHERE statut = 'confirmee'
           AND date_debut <= :jour
@@ -113,7 +114,7 @@ class Formulaire
         return true;
     }
 
-    function verif_menu($menu)
+    public static function verif_menu($menu)
     {
         $sql = "SELECT COUNT(*) FROM menus WHERE code = ?";
         $st = Flight::db()->prepare($sql);
@@ -122,7 +123,7 @@ class Formulaire
         return $count > 0;
     }
 
-    function verif_date($dateDebut, $dateFin, $dateJour)
+    public static function verif_date($dateDebut, $dateFin, $dateJour)
     {
         $debut = DateTime::createFromFormat('!Y-m-d', $dateDebut);
         $fin = DateTime::createFromFormat('!Y-m-d', $dateFin);

@@ -44,4 +44,10 @@ Flight::route('POST /reserver',function(){
 
 // Vos routes sont à ajouter ici, avant Flight::start() (voir ENONCE.md).
 
+$dbPath = dirname(__DIR__) . '/data/cantine.db';
+
+Flight::register('db', PDO::class, ['sqlite:' . $dbPath], function (PDO $pdo) {
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
+});
 Flight::start();
