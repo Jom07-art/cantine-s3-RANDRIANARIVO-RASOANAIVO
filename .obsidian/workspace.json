@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "ENONCE.md",
+                "file": "NOTES.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "ENONCE"
+              "title": "NOTES"
             }
           }
         ]
@@ -99,7 +99,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "ENONCE.md",
+                "file": "NOTES.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -118,7 +118,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "ENONCE.md",
+                "file": "NOTES.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -161,7 +161,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "ENONCE.md",
+                "file": "NOTES.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -190,8 +190,12 @@
   },
   "active": "8b46f7a52082b221",
   "lastOpenFiles": [
-    "journal-ETU4823.md",
     "ENONCE.md",
+    "journal/journal-ETU4823.md",
+    "journal/journal-ia-ETU4823.md",
+    "journal/journal-ia-ETU1057.md",
+    "journal/journal-ETU1057.md",
+    "journal-ETU4823.md",
     "data/cantine.db-journal",
     "data/cantine.db",
     "data",

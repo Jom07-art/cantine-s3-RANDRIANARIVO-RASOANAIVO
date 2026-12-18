@@ -5,6 +5,7 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use App\Database;
+use models\formulaire;
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
 
@@ -20,6 +21,11 @@ Flight::route('GET /', function () {
         'saisie' => [],           // valeurs à remettre dans le formulaire
         'dateJour' => '2026-03-02',
     ]);
+});
+
+Flight::route('POST /reserver', function () {
+    $donnees = Flight::request()->data->getData();
+    $validite = Formulaire::formulaireValide($donnees);
 });
 
 // Vos routes sont à ajouter ici, avant Flight::start() (voir ENONCE.md).
