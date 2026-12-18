@@ -21,6 +21,17 @@ Flight::route('GET /', function () {
         'dateJour' => '2026-03-02',
     ]);
 });
+function formulaireValide($donnees){}
+Flight::route('POST /reserver',function(){
+    $donnees = Flight::request()->data->getData();
+    $validite = formulaireValide($donnees)
+    $client = $donnees["client"]??"";
+    menu
+    couverts
+    date_debut
+    date_fin
+    date_jour
+});
 
 // Vos routes sont à ajouter ici, avant Flight::start() (voir ENONCE.md).
 
