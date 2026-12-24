@@ -9,8 +9,6 @@ use Flight;
 
 class Formulaire
 {
-            
-
     public static function inserer(PDO $pdo, array $donnees): array
     {
         $client = trim($donnees['client'] ?? '');
@@ -27,12 +25,15 @@ class Formulaire
             ];
         }
 
+        $calculPrix = new CalculPrix($pdo);
+        $montant = $calculPrix->calculerPrixTotal($donnees);
+
         try {
             $stmt = $pdo->prepare(
                 "INSERT INTO reservations
                     (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation)
                  VALUES
-                    (:client, :menu, :couverts, :date_debut, :date_fin, 0, 'confirmee', :date_reservation)"
+                    (:client, :menu, :couverts, :date_debut, :date_fin, :montant, 'confirmee', :date_reservation)"
             );
             $stmt->execute([
                 ':client' => $client,
@@ -40,6 +41,7 @@ class Formulaire
                 ':couverts' => $couverts,
                 ':date_debut' => $dateDebut,
                 ':date_fin' => $dateFin,
+                ':montant' => $montant,
                 ':date_reservation' => $dateJour,
             ]);
             $id = $pdo->lastInsertId();
@@ -53,7 +55,7 @@ class Formulaire
         return [
             'status' => 'succes',
             'message' => "Réservation n°$id enregistrée pour $client "
-                . "($couverts couverts par jour, du $dateDebut au $dateFin).",
+                . "($couverts couverts par jour, du $dateDebut au $dateFin) de montant total de : $montant Ar.",
         ];
     }
 
@@ -88,9 +90,7 @@ class Formulaire
             return false;
         }
 
-        $sql = "
-            
-        SELECT COALESCE(SUM(couverts), 0) AS total
+        $sql = "SELECT COALESCE(SUM(couverts), 0) AS total
         FROM reservations
         WHERE statut = 'confirmee'
           AND date_debut <= :jour
