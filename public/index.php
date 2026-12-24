@@ -6,6 +6,7 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use App\Database;
 use App\models\Formulaire;
+use App\models\Reservation;
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
 Flight::map('error', function (Throwable $e) {
@@ -30,19 +31,30 @@ Flight::route('GET /', function () {
         'dateJour' => '2026-03-02',
     ]);
 });
-function formulaireValide($donnees){}
+
 Flight::route('POST /reserver',function(){
     $pdo = Database::connexion();
     $donnees = Flight::request()->data->getData();
     $resultat = Formulaire::inserer($pdo, $donnees);
+    render_acceuil($resultat, $donnees, $pdo);
+});
+
+function render_acceuil(array $resultat, $donnees, $pdo): void{
     Flight::render('accueil', [
         'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
         'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
-        'message' => $resultat['message'],
-        'type' => $resultat['status'],
+        'message' => $resultat['message'] ?? null,
+        'type' => $resultat['status'] ?? 'succes',
         'saisie' => $resultat['status'] === 'erreur' ? $donnees : [],
         'dateJour' => $donnees['date_jour'] ?? '2026-03-02',
     ]);
+}
+
+Flight::route('POST /annuler/@id', function ($id) {
+    $pdo = Database::connexion();
+    $donnees = Flight::request()->data->getData();
+    $resultat = Reservation::annulerReservation($pdo, (int) $id, $donnees);
+    render_acceuil($resultat, $donnees, $pdo);
 });
 
 // Vos routes sont à ajouter ici, avant Flight::start() (voir ENONCE.md).
