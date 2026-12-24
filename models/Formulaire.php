@@ -81,7 +81,7 @@ class Formulaire
         return false;
     }
 
-    public static function verif_disponibilite(PDO $pdo, string $dateDebut, string $dateFin, int $nbCouvert): bool
+    public static function verif_disponibilite(PDO $pdo, string $dateDebut, string $dateFin, int $nbCouvert, $client): bool
     {
         $debut = DateTime::createFromFormat('!Y-m-d', $dateDebut);
         $fin   = DateTime::createFromFormat('!Y-m-d', $dateFin);
@@ -109,6 +109,31 @@ class Formulaire
             }
 
             $jour->modify('+1 day');
+        }
+
+        $sql = "SELECT client
+        FROM reservations
+        WHERE statut = 'confirmee'
+          AND date_debut <= :fin
+          AND date_fin >= :debut";
+
+        $st = $pdo->prepare($sql);
+        $st->execute([
+            ':fin'   => $dateFin,
+            ':debut' => $dateDebut,
+        ]);
+
+        $cible = mb_strtolower(trim($client ?? ''), 'UTF-8');
+        $chevauchements = 0;
+
+        foreach ($st->fetchAll(PDO::FETCH_COLUMN) as $clientExistant) {
+            if (mb_strtolower(trim((string) $clientExistant), 'UTF-8') === $cible) {
+                $chevauchements++;
+            }
+        }
+
+        if ($chevauchements > 0) {
+            return false;
         }
 
         return true;
@@ -160,6 +185,7 @@ class Formulaire
 
         return true;
     }
+
     public static function formulaireValide(array $donnees, PDO $pdo): bool
     {
         $dateJour = $donnees['date_jour'] ?? null;
@@ -172,7 +198,8 @@ class Formulaire
                 $pdo,
                 $donnees['date_debut'],
                 $donnees['date_fin'],
-                (int) $donnees['couverts']
+                (int) $donnees['couverts'],
+                $donnees['client']
             );
     }
 }

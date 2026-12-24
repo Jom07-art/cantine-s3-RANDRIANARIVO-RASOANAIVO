@@ -13,7 +13,8 @@
 | Date | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
 |---|---|---|---|---|
 | 2026-12-21 13:40 | Clone du dépôt, `composer install`, `php bin/init-db.php`, page affichée | 3e7a1b0 | Page d'accueil affichée | Lecture du premier commit « Projet de départ » |
-| 2026-12-21 13:48 | Finition de calcul de prix | 43209cb | 1 - 2 - 3 - 9 | 
+| 2026-12-24 13:48 | Finition de calcul de prix | 43209cb | 1 - 2 - 3 - 9 | 
+| 2026-12-24 14:39 | Finition annulation | 1d48e1d | | |
 ## Difficultés rencontrées
 
 - **Push refusé.** Tahina avait poussé avant moi : message « rejected ... fetch first ». Solution : `git pull`, puis `git push` (étape « push refusé » de `AIDE-GIT.md`).
